@@ -1,6 +1,6 @@
 # Harbour Media Co. website
 
-The one-page site for https://www.harbourmediaco.com, deployed on Cloudflare.
+The one-page site for https://www.harbourmediaco.com, deployed on Cloudflare from the `main` branch.
 
 The site lives in `public/`. `wrangler.jsonc` tells Cloudflare to serve that folder; pushing to `main` deploys it.
 
