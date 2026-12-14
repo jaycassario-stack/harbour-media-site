@@ -376,7 +376,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const $=id=>document.getElementById(id);
 let cur='hl',list=photos,idx=0;
 // Highlights: the strongest shots shown first on the home page. Edit this list to change them.
-const HL=['oberwerth-studio-1','city-6','camera-hands-1','airos-1','headshot-4','simple-global-1','cafe-1','oberwerth-field-1','headshot-17','airos-7','oberwerth-studio-3','oberwerth-field-4','camera-bag-6','city-3','cafe-5','cafe-3','simple-global-2','oberwerth-studio-4'];
+const HL=['city-6','airos-1','headshot-4','simple-global-1','headshot-17','oberwerth-field-4','camera-bag-6','city-3','cafe-5','simple-global-2','oberwerth-studio-4'];
 const byKey=Object.fromEntries(photos.map(p=>[p.k,p]));
 const filters=[['hl','Highlights'],...Object.entries(CAT)];
 const nIn=c=>photos.filter(p=>p.c===c).length;
