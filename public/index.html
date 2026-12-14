@@ -329,6 +329,7 @@ footer a{color:#fff}
         <label><input type="checkbox" name="need" value="Not sure yet">Not sure yet</label>
       </div></fieldset>
       <label>Tell us about the project<textarea id="f-msg" name="message" required></textarea></label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="err" id="err" role="alert"></p>
       <div><button class="btn solid" type="submit">Send request</button></div>
       <div class="note" id="note" role="status"></div>
@@ -360,7 +361,7 @@ footer a{color:#fff}
 <script>
 {
 // Where the contact form sends. Leave empty until a form service (Formspree, Netlify Forms, etc.) is set up.
-const FORM_ENDPOINT='';
+const FORM_ENDPOINT='https://formspree.io/f/moewwwao';
 const EMAIL='jaycassario@gmail.com';
 const P=[["camera-bag-6","p","","Woman with a leather and camouflage crossbody bag by an ivy wall",760,570],
 ["camera-bag-5","p","","Woman holding a vintage camera by a camouflage bag",760,570],
@@ -447,9 +448,15 @@ $('form').addEventListener('submit',async e=>{
   const needs=[...f.querySelectorAll('[name=need]:checked')].map(x=>x.value).join(', ')||'Not sure yet';
   const body=`Name: ${name}\nEmail: ${email}\nCompany: ${$('f-company').value.trim()}\nNeeds: ${needs}\n\n${msg}`;
   if(FORM_ENDPOINT){
-    try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
-      if(!r.ok)throw 0;f.reset();note.textContent='Request sent. We’ll be in touch soon.';note.className='note show';return;}
-    catch(x){err.textContent='The request didn’t go through. Email '+EMAIL+' instead.';return;}
+    const btn=f.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Sending…';
+    const fd=new FormData();fd.append('name',name);fd.append('email',email);fd.append('company',$('f-company').value.trim());
+    fd.append('needs',needs);fd.append('message',msg);fd.append('_subject','New inquiry from the Harbour Media website: '+name);
+    fd.append('_gotcha',f.querySelector('[name=_gotcha]').value);
+    try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:fd});
+      if(!r.ok)throw 0;f.reset();note.textContent='Request sent. We’ll be in touch soon.';note.className='note show';}
+    catch(x){err.textContent='The request didn’t go through. Email '+EMAIL+' instead.';}
+    finally{btn.disabled=false;btn.textContent='Send request';}
+    return;
   }
   note.innerHTML='';const t=document.createElement('p');t.style.margin='0 0 10px';
   t.textContent='Online requests aren’t connected yet, so nothing was sent. Copy your message and email it to '+EMAIL+'.';
