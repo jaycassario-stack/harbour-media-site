@@ -65,9 +65,9 @@ p{margin:0 0 1em;max-width:64ch}
 .clients{background:#fff;color:#161d29;padding:34px max(5vw,18px);border-bottom:1px solid #e1e4e8}
 .clients .wrap{display:grid;gap:20px}
 .clients span{font-size:14px;color:#4e5866;flex:none}
-.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:22px 30px;align-items:center;justify-items:center}
+.logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 30px;align-items:center;justify-items:center}
 .logos img{height:46px;width:auto;max-width:100%;object-fit:contain}
-.logos img.sq{height:62px}
+.logos img.sq{height:62px}.logos img.big{height:56px}
 /* intro */
 .intro .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
 .intro figure{margin:0;aspect-ratio:4/5;overflow:hidden}.intro figure img{width:100%;height:100%;object-fit:cover}
@@ -154,7 +154,7 @@ footer a{color:#fff}
  .hd nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--sea2);padding:8px max(5vw,18px) 18px}
  .hd nav.open{display:flex}.hd nav a{padding:12px 0}.hd nav .btn{margin-top:8px}
  .menu{display:block}
- .clients span{flex-basis:100%}
+ .clients span{flex-basis:100%}.logos{grid-template-columns:repeat(3,minmax(0,1fr))}
  .intro .wrap,.svc .top,.about .wrap,.contact .wrap{grid-template-columns:1fr}
  .intro figure{aspect-ratio:3/2}.about figure{position:static}.about figure img{aspect-ratio:3/2}
  .cols{grid-template-columns:1fr}
@@ -165,7 +165,7 @@ footer a{color:#fff}
  .hd .mark img{height:42px}.hd .mark b{font-size:13px}
  .wall,.wall .wcol{gap:8px}.wall .tag{font-size:12px;left:6px;bottom:6px}
  .row2{grid-template-columns:1fr}
- .logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}.logos img{height:auto;max-height:38px}.logos img.sq{max-height:54px}
+ .logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}.logos img{height:auto;max-height:38px}.logos img.sq{max-height:54px}.logos img.big{max-height:46px}
  .lb{padding:56px 8px 16px}.lb .pv,.lb .nx{top:auto;bottom:56px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -202,10 +202,11 @@ footer a{color:#fff}
       <img src="img/logo/simple-global.png" alt="Simple Global">
       <img src="img/logo/united-asphalt.png" alt="United Asphalt">
       <img class="sq" src="img/logo/kinetic-climbing.png" alt="Kinetic Climbing">
-      <img class="sq" src="img/logo/apba.png" alt="All Pro Baseball and Softball Academy">
+      <img class="big" src="img/logo/apba.png" alt="All Pro Baseball and Softball Academy">
       <img src="img/logo/cj-watson.png" alt="C.J. Watson Electrical Contractor">
       <img src="img/logo/transylvania.png" alt="Transylvania Concrete Coatings">
       <img class="sq" src="img/logo/st-joseph-academy.png" alt="St. Joseph Academy">
+      <img src="img/logo/renewal.png" alt="Renewal Kitchen &amp; Bath">
     </div>
   </div>
 </section>
