@@ -155,6 +155,8 @@ footer a{color:#fff}
 .lb button{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
 .lb .x{top:12px;right:14px}.lb .pv{left:12px;top:50%}.lb .nx{right:12px;top:50%}
 .vb video{width:100%;height:100%;max-height:100%;margin:auto;background:#000;object-fit:contain;min-height:0}
+.vb iframe{width:min(100%,calc((100vh - 130px)*16/9));aspect-ratio:16/9;margin:auto;border:0;background:#000;align-self:center}
+.vb video[hidden],.vb iframe[hidden]{display:none}
 @media(max-width:900px){
  .hd nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--sea2);padding:8px max(5vw,18px) 18px}
  .hd nav.open{display:flex}.hd nav a{padding:12px 0}.hd nav .btn{margin-top:8px}
@@ -347,6 +349,7 @@ footer a{color:#fff}
 
 <div class="lb vb" id="vb" role="dialog" aria-modal="true" aria-label="Video player">
   <video id="vbv" controls playsinline preload="none"></video>
+  <iframe id="vbf" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe>
   <div class="bar"><span id="vbcap"></span><span></span></div>
   <button class="x" id="vbx" aria-label="Close video">×</button>
 </div>
@@ -424,12 +427,15 @@ const V=[
  ['Soccer training','Training film','Sports','video/soccer-training.mp4','img/thumb/video-soccer-training.jpg']];
 const isFile=id=>id.endsWith('.mp4');
 $('vgrid').innerHTML=V.map(([cl,t,cat,id,src],i)=>{const inner=`<div class="th"><img class="ph" src="${src}" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div><h3>${esc(cl)}</h3><p>${esc(t)} · ${esc(cat)}</p>`;
- return isFile(id)?`<a class="vid" href="${id}" data-v="${i}" aria-label="Play ${esc(cl)}, ${esc(t)}">${inner}</a>`:`<a class="vid" href="${id.startsWith('http')?id:'https://www.youtube.com/watch?v='+id}" target="_blank" rel="noopener">${inner}</a>`}).join('');
+ return `<a class="vid" href="${isFile(id)?id:'https://www.youtube.com/watch?v='+id}" data-v="${i}" aria-label="Play ${esc(cl)}, ${esc(t)}">${inner}</a>`}).join('');
 // video player
 const vb=$('vb'),vp=$('vbv');let vlast=null;
-function vclose(){vp.pause();vp.removeAttribute('src');vp.load();vb.classList.remove('open');document.body.style.overflow='';if(vlast)vlast.focus();}
+const vf=$('vbf');
+function vclose(){vp.pause();vp.removeAttribute('src');vp.load();vf.removeAttribute('src');vb.classList.remove('open');document.body.style.overflow='';if(vlast)vlast.focus();}
 $('vgrid').addEventListener('click',e=>{const a=e.target.closest('a[data-v]');if(!a)return;e.preventDefault();const v=V[+a.dataset.v];vlast=a;
- vp.src=v[3];vp.poster=v[4];$('vbcap').textContent=v[0]+', '+v[1];vb.classList.add('open');document.body.style.overflow='hidden';$('vbx').focus();const pr=vp.play();if(pr)pr.catch(()=>{});});
+ $('vbcap').textContent=v[0]+', '+v[1];vb.classList.add('open');document.body.style.overflow='hidden';$('vbx').focus();
+ if(isFile(v[3])){vf.hidden=true;vp.hidden=false;vp.src=v[3];vp.poster=v[4];const pr=vp.play();if(pr)pr.catch(()=>{});}
+ else{vp.hidden=true;vf.hidden=false;vf.src='https://www.youtube-nocookie.com/embed/'+v[3]+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';}});
 $('vbx').onclick=vclose;vb.addEventListener('click',e=>{if(e.target===vb)vclose();});
 document.addEventListener('keydown',e=>{if(vb.classList.contains('open')&&e.key==='Escape')vclose();});
 // hero crossfade
