@@ -1,0 +1,17 @@
+# Old Squarespace page addresses -> sections of the new one-page site
+/home                  /             301
+/services              /#services    301
+/about                 /#about       301
+/book-a-consultation   /#contact     301
+/contact               /#contact     301
+/photo2                /#work        301
+/new-folder            /#work        301
+/headshots             /#work        301
+/gallery               /#work        301
+/commercial            /#work        301
+/video-home            /#video       301
+/video                 /#video       301
+/video-commercial      /#video       301
+/video-product         /#video       301
+/store                 /             301
+/cart                  /             301
